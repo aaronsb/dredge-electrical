@@ -105,9 +105,9 @@
 
 ### 7. Control Components
 
-#### Turbo Timer
-**HKS Type-1 Turbo Timer** (Modified)
-- Timer Range: 0-10 minutes
+#### Shutdown Sequencer
+**GRT8-M2 Timer Relay** (Industrial Grade)
+- Timer Range: 0.1s-100h
 - Input: 24VDC
 - Outputs: 3 programmable relays
 - Display: LED countdown

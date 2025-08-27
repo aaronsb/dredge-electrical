@@ -77,7 +77,7 @@ Engine → Alternator → House Battery Bank → Inverter → 120VAC Loads
 
 ## Control System
 
-### Shutdown Sequence (Turbo Timer)
+### Shutdown Sequence (Automated Sequencer)
 1. **T+0**: Operator initiates shutdown
 2. **T+1s**: Deactivate inverter output contactors
 3. **T+3s**: Shut down inverter

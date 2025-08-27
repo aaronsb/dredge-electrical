@@ -140,8 +140,8 @@
 
 ## Control System Installation
 
-### Turbo Timer
-- [ ] Mount timer in operator view
+### Shutdown Sequencer
+- [ ] Mount sequencer display in operator view
 - [ ] Connect 24V power input
 - [ ] Wire relay outputs
 - [ ] Set initial timer to 30 seconds

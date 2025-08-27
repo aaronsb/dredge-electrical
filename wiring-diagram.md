@@ -65,7 +65,7 @@
                         CONTROL PANEL
     ┌───────────────────────────────────────────────────────┐
     │                                                         │
-    │  [Key Switch]──[24V]──[Turbo Timer Controller]        │
+    │  [Key Switch]──[24V]──[Shutdown Sequencer]           │
     │       │                        │                       │
     │       │                 ┌──────┼──────┐                │
     │       │                 │      │      │                │
@@ -101,7 +101,7 @@
               │
               ▼
     ┌─────────────────────┐
-    │  Turbo Timer Active  │
+    │  Sequencer Active    │
     │    (0-5 minutes)     │
     └─────────────────────┘
               │

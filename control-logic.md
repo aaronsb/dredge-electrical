@@ -27,7 +27,7 @@ An industrial timer relay system provides the sequencing logic with three progra
 ### Phase 1: Initiation (T=0)
 ```
 Trigger: Key switch turned to OFF position
-Action: Turbo timer begins countdown
+Action: Shutdown sequencer begins countdown
 Status: All systems remain operational
 Display: Timer shows remaining seconds
 ```
