@@ -127,16 +127,23 @@ TB6: Field Connections
 24 - Common return
 ```
 
-## Wire Color Code
-```
-Red:        24VDC+
-Black:      24VDC-
-Blue:       Timer triggers
-Yellow:     Timer outputs
-Orange:     Control relay signals
-Green/Yellow: Ground
-White:      Status signals
-```
+## Wire Color Code & Voltage Identification
+
+### DC Power Wiring
+- **🔴 Red**: 24VDC+ (Primary power)
+- **⚫ Black**: 24VDC- (DC common)
+- **🟢 Green/Yellow**: Equipment ground
+
+### Control Signals
+- **🔵 Blue**: Timer trigger signals (engine run detection)
+- **🟡 Yellow**: Timer outputs to relays
+- **🟠 Orange**: Control relay coil connections
+- **⚪ White**: Status/monitoring signals
+
+### Visual Indicators
+- **Solid lines**: Power carrying conductors
+- **Dashed lines**: Signal/control wiring
+- **Double lines**: High current paths (>10A)
 
 ## LED Status Connections
 

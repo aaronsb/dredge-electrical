@@ -4,6 +4,14 @@
 
 ### Power Generation Path
 
+**Component Color Legend:**
+- 🔴 **Red** - Mechanical (Engine, AC loads)
+- 🔵 **Blue** - Generation (Alternator)
+- 🟢 **Green** - Storage (Batteries)
+- 🟡 **Yellow** - Conversion (Inverter)
+- 🟣 **Purple** - Smart Control (Orion XS)
+- 🟠 **Orange** - Control Logic
+
 ```mermaid
 graph LR
     ENG[Engine<br/>Variable RPM] --> ALT[Alternator<br/>24V, 250A]
@@ -15,11 +23,14 @@ graph LR
     ORION --> EB[Engine Battery<br/>24V, 100Ah]
     ORION -.->|Engine Detection| CTRL[Control Logic]
     
-    style ENG fill:#f9f,stroke:#333,stroke-width:2px
-    style ALT fill:#9cf,stroke:#333,stroke-width:2px
-    style HB fill:#9f9,stroke:#333,stroke-width:2px
-    style INV fill:#fc9,stroke:#333,stroke-width:2px
-    style AC fill:#f99,stroke:#333,stroke-width:2px
+    style ENG fill:#ff6b6b,stroke:#000,stroke-width:3px,color:#fff
+    style ALT fill:#4dabf7,stroke:#000,stroke-width:3px,color:#fff
+    style HB fill:#51cf66,stroke:#000,stroke-width:3px,color:#fff
+    style INV fill:#ffd43b,stroke:#000,stroke-width:3px,color:#000
+    style AC fill:#ff8787,stroke:#000,stroke-width:3px,color:#fff
+    style ORION fill:#845ef7,stroke:#000,stroke-width:3px,color:#fff
+    style EB fill:#20c997,stroke:#000,stroke-width:3px,color:#fff
+    style CTRL fill:#fd7e14,stroke:#000,stroke-width:3px,color:#fff
 ```
 
 ### Core Components
@@ -137,11 +148,25 @@ The main contactor (shown above) disconnects AC loads from the inverter during t
 ## Control Panel Interface
 
 ### Status Indicators
-- **PWR** (Green): 24VDC present
-- **RUN** (Green): Engine running
-- **SEQ** (Yellow): Sequencer active
-- **AC** (Green): AC output active
-- **T1-T3** (Yellow): Timer stage indicators
+
+#### LED Color Standards
+- **🟢 Green LEDs**: Normal operation states
+  - PWR: 24VDC system power present
+  - RUN: Engine running normally
+  - AC: AC output active and stable
+  
+- **🟡 Yellow LEDs**: Transitional/timing states
+  - SEQ: Shutdown sequencer active
+  - T1: AC disconnect countdown (10s)
+  - T2: Inverter shutdown countdown (20s)
+  
+- **🔴 Red LEDs**: Fault/stop conditions
+  - FAULT: System fault detected
+  - E-STOP: Emergency stop activated
+  
+- **🔵 Blue LEDs**: Monitoring/information
+  - CHRG: Battery charging
+  - DATA: Communication active (future)
 
 ### Controls
 - **Key Switch**: 3-position (OFF/RUN/START)
@@ -239,6 +264,16 @@ stateDiagram-v2
         Discharging --> LowBattery: SOC < 30%
         LowBattery --> CriticalBattery: SOC < 20%
     }
+    
+    classDef normal fill:#51cf66,stroke:#000,stroke-width:2px,color:#fff
+    classDef shutdown fill:#ff6b6b,stroke:#000,stroke-width:2px,color:#fff
+    classDef battery fill:#ffd43b,stroke:#000,stroke-width:2px,color:#000
+    classDef transition fill:#4dabf7,stroke:#000,stroke-width:2px,color:#fff
+    
+    class EngineRunning,NormalOperation,Charging,FullCharge,FloatMode normal
+    class PlannedShutdown,ShutdownT0,ShutdownT10,ShutdownT20,ACDisconnected,InverterOff shutdown
+    class BatteryOperation,UnplannedStop,BatteryDepleted,Discharging,LowBattery,CriticalBattery battery
+    class Starting,CancelShutdown transition
     
     note right of PlannedShutdown
         Shutdown Sequence:

@@ -53,10 +53,16 @@ House Battery + → Inverter DC Input +
 House Battery - → Inverter DC Input -
 ```
 
-#### Wire Sizing
-- Alternator to battery: 2/0 AWG (< 10ft run)
-- Battery to inverter: 2/0 AWG (< 10ft run)
-- Longer runs: Calculate voltage drop, upsize as needed
+#### Wire Sizing & Color Code
+**High Current DC (>50A)**
+- Alternator to battery: 2/0 AWG RED (+) / BLACK (-)
+- Battery to inverter: 2/0 AWG RED (+) / BLACK (-)
+- Longer runs: Calculate 3% max voltage drop
+
+**Control Power (24VDC)**
+- Circuit distribution: 14 AWG RED (+) / BLACK (-)
+- Timer power: 16 AWG RED (+) / BLACK (-)
+- Signal wiring: 18 AWG per color code
 
 ### Control Panel Wiring
 
